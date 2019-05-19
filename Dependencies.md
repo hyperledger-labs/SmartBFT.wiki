@@ -26,6 +26,7 @@ A `Verifier` is used to validate the proposals suggested by a leader and to veri
 ````Go
 Verifier {
     VerifyProposal(val []byte) error
-    VerifySig(signer uint, signature []byte, m []byte) error
+    VerifyRequest(val []byte) error
+    VerifyConsenterSig(signer uint, signature []byte, m []byte) error
 }
 ````
