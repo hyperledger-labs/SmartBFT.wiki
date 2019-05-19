@@ -1,38 +1,49 @@
 ````Go
+A `Proposal` is the subject on which all nodes need to reach consensus.
 Proposal {
     Payload []byte
     Header []byte
     Metadata []byte	
 }
-
-Consensus {
-    ViewBuilder
-    View
-    ViewChanged(id int)
-}
-
-
-ViewBuilder {
-    BuildView(id int, members []int, d Decider, vc ViewChanger) View
-}
-
+````
+A `View` has a designated leader and followers. It runs all three phases (prePrepare, prepare, and commit) on the proposals. It can abort on demand.  
+````Go
 View {
     Propose(p Proposal) 
     OnReceive(m Message)
     Abort()
 }
-
+````
+The `Consensus` runs the different views, proposes values and delivers the decisions. It also aborts views when they must be changed. 
+````Go
+Consensus {
+    ViewBuilder
+    View
+    ViewChanged(id int)
+}
+````
+The `ViewBuilder` help `Consensus` build new views. 
+````Go
+ViewBuilder {
+    BuildView(id int, members []int, d Decider, vc ViewChanger) View
+}
+````
+The `Decider` delivers the decisions (agreed proposal and signatures) to the `Consensus`
+````Go
 Decider {
     Decide(p Proposal, signatures []Signature)
 }
-
+````
+The `ViewChanger` collects the requests to change the current view and runs the view change protocol when needed. It informs the `Consensus` of the new view.
+````Go
 ViewChanger {
     ChangeView(id int, members []int)
 }
-
+````
+A `Signature`.
+````Go
 Signature {
     Id uint64
     Value []byte
 }
-
 ````
