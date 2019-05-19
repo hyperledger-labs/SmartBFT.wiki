@@ -1,5 +1,5 @@
-````Go
 A `Proposal` is the subject on which all nodes need to reach consensus.
+````Go
 Proposal {
     Payload []byte
     Header []byte
