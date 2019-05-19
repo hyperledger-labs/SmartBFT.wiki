@@ -22,13 +22,13 @@ Consensus {
     ViewChanged(id int)
 }
 ````
-The `ViewBuilder` help `Consensus` build new views. 
+The `ViewBuilder` helps `Consensus` building new views. 
 ````Go
 ViewBuilder {
     BuildView(id int, members []int, d Decider, vc ViewChanger) View
 }
 ````
-The `Decider` delivers the decisions (agreed proposal and signatures) to the `Consensus`
+The `Decider` delivers the decisions (agreed proposals and signatures) to the `Consensus`.
 ````Go
 Decider {
     Decide(p Proposal, signatures []Signature)
