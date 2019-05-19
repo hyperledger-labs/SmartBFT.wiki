@@ -7,26 +7,26 @@ message Message {
 }
 
 message PrePrepare {
-    View uint64 = 1;
-    Seq uint64 = 2;
-    Payload bytes = 3;
-    Header bytes = 4;
-    Metadata bytes = 5;	
+    uint64 View = 1;
+    uint64 Seq = 2;
+    bytes Payload = 3;
+    bytes Header = 4;
+    bytes Metadata = 5;	
 }
 
 
 
 message Prepare {
-    View uint64 = 1;
-    Seq uint64 = 2;
-    Digest bytes = 3;
+    uint64 View = 1;
+    uint64 Seq = 2;
+    bytes Digest = 3;
 }
 
 
 message Commit {
-    Digest bytes = 1;
-    Error string = 2;
-    Signature bytes = 3; 
+    bytes Digest = 1;
+    string Error = 2;
+    bytes Signature = 3; 
 }
 
 ````
