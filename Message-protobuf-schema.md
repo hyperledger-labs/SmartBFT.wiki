@@ -14,8 +14,6 @@ message PrePrepare {
     bytes Metadata = 5;	
 }
 
-
-
 message Prepare {
     uint64 View = 1;
     uint64 Seq = 2;
