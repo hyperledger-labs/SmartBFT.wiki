@@ -32,3 +32,9 @@ Verifier {
     VerifyConsenterSig(signer uint, signature []byte, m []byte) error
 }
 ````
+
+````Go
+AppConfig {
+    VerificationSequence() uint64
+}
+````
