@@ -5,6 +5,8 @@ Comm {
 }
 ````
 Consensus proposals are different for each application, however, they are all batches of clients' requests and they may contain metadata. The `Assembler` builds an application specific `Proposal` that the leader will later propose for consensus.
+The Assembler is input with metadata that is application specific, and a batch of requests. 
+It returns a proposal that consists of some of the requests, and a remainder of the requests that could be proposed again in a new proposal. 
 ````Go
 Assembler {
     AssembleProposal(metadata []byte, requests [][]byte) (nextProp Proposal, remainder [][]byte)
