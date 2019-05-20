@@ -1,6 +1,5 @@
 ````proto
 message Message {
-    string id = 1;
     oneof content {
 	    … 
     }
