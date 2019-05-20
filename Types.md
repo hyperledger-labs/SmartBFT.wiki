@@ -4,6 +4,7 @@ Proposal {
     Payload []byte
     Header []byte
     Metadata []byte	
+    VerificationSequence uint64
 }
 ````
 A `View` has a designated leader and followers. It runs all three phases (prePrepare, prepare, and commit) on the proposals. It can abort on demand.  
