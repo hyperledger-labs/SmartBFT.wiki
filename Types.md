@@ -46,7 +46,7 @@ Timeouter {
     StartTimer(Duration, func) Cancel
 }
 ````
-A `Signature`.
+A `Signature` used to prove that a node with a given `Id` signed something.
 ````Go
 Signature {
     Id uint64
