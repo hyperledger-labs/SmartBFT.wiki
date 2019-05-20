@@ -37,7 +37,6 @@ Decider {
 The `ViewChanger` collects the requests to change the current view and runs the view change protocol when needed. It informs the `Consensus` of the new view.
 ````Go
 ViewChanger {
-    ChangeView(id int, members []int)
     OnReceive(m Message)
 }
 ````
