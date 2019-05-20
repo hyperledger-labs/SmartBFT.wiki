@@ -40,7 +40,7 @@ ViewChanger {
     ChangeView(id int, members []int)
 }
 ````
-The `Timeouter`
+The `Timeouter` is used to track timing. It is started with a given duration and a function to call if the duration passes. When it is started it returns a cancel call to use if an abort of the timeout is required.  
 ````Go
 Timeouter {
     StartTimer(Duration, func) Cancel
