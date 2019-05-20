@@ -40,6 +40,12 @@ ViewChanger {
     ChangeView(id int, members []int)
 }
 ````
+The `Timeouter`
+````Go
+Timeouter {
+    StartTimer(Duration, func) Cancel
+}
+````
 A `Signature`.
 ````Go
 Signature {
