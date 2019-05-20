@@ -33,6 +33,7 @@ Verifier {
 }
 ````
 
+AppConfig is used to obtain application specific configuration. 
 ````Go
 AppConfig {
     VerificationSequence() uint64
