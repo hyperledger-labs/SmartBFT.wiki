@@ -30,12 +30,6 @@ Verifier {
     VerifyProposal(proposal Proposal) error
     VerifyRequest(val []byte) error
     VerifyConsenterSig(signer uint, signature []byte, m []byte) error
-}
-````
-
-AppConfig is used to obtain application specific configuration. 
-````Go
-AppConfig {
     VerificationSequence() uint64
 }
 ````
