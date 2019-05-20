@@ -38,6 +38,7 @@ The `ViewChanger` collects the requests to change the current view and runs the 
 ````Go
 ViewChanger {
     ChangeView(id int, members []int)
+    OnReceive(m Message)
 }
 ````
 The `Timeouter` is used to track timing. It is started with a given duration and a function to call if the duration passes. When it is started it returns a cancel call to use if an abort of the timeout is required.  
