@@ -33,3 +33,18 @@ Verifier {
     VerificationSequence() uint64
 }
 ````
+
+RequestInspector inspects requests and derives properties from them, such as a unique request ID,
+or a unique ID of the client that issued the request.
+````Go
+RequestInspector {
+      RequestID(req []byte) RequestInfo
+}
+````
+
+````Go
+RequestInfo {
+     ID string
+     ClientID string
+}
+````
