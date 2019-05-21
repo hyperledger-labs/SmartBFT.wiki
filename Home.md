@@ -8,4 +8,4 @@ The `View` runs all three phases of the normal path, prePrepare, prepare, and co
 
 The `ViewChanger` runs the view change protocol and informs the `Consensus` about the new view. The `Consensus` then aborts the current `View` and uses the `ViewBuilder` to start a new one.
 
-The `Synchronizer` is used for replication when a node has been restarted. 
+The `Synchronizer` is used for replication when a node is behind. It is called by the `View` when it suspects that something is wrong.  
