@@ -10,7 +10,9 @@ The `ViewChanger` runs the view change protocol and informs the `Controller` abo
 
 The `Synchronizer` is used for replication when a node is behind. It is called by the `View` when it suspects that something is wrong.  
 
-
 ## Leader rotation
 In a Byzantine tolerant algorithm, whenever a node suspects a leader is offline or misbehaving, it broadcasts a vote to move to a new view, with a new leader.
 Let the ID of the current leader be denoted `i`. the next leader to be elected `j` is the lowest `j` such that `j>i` , or if no such ID exists, then the lowest ID (wrap-around the IDs). 
+
+## Checkpoints
+
