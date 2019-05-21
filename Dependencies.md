@@ -48,3 +48,11 @@ RequestInfo {
      ClientID string
 }
 ````
+
+A Synchronizer reaches the cluster nodes and fetches blocks in order to sync the replica's state. 
+An invocation of Sync() blocks indefinitely until the replica's state is synchronized to the latest verification sequence. 
+````Go
+Synchronizer {
+     Sync()
+}
+````
