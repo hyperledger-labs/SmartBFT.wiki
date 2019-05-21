@@ -54,3 +54,10 @@ Signature {
     Value []byte
 }
 ````
+
+A RequestPool dispatches request submissions by the application layer, and tracks their inclusion into blocks, and raises a re-transmission of them to the cluster upon a first timeout, and complains to the view changer upon a second timeout.
+````Go
+RequestPool {
+      Submit(request []byte)
+}
+````
