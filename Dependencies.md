@@ -1,7 +1,8 @@
 Each node communicates with the other nodes by broadcasting messages. To receive messages from `Comm` nodes must implement the `OnReceive(m Message)` method.
 ````Go
 Comm {
-    Broadcast(m Message) 
+    Broadcast(m Message)
+    Send(targetID uint64, m Message) 
 }
 ````
 Consensus proposals are different for each application, however, they are all batches of clients' requests and they may contain metadata. The `Assembler` builds an application specific `Proposal` that the leader will later propose for consensus.
