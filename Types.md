@@ -15,27 +15,27 @@ View {
     Abort()
 }
 ````
-The `Consensus` runs the different views, proposes values and delivers the decisions. It also aborts views when they must be changed. 
+The `Controller` runs the different views, proposes values and delivers the decisions. It also aborts views when they must be changed. 
 ````Go
-Consensus {
+Controller {
     ViewBuilder
     View
     ViewChanged(id int)
 }
 ````
-The `ViewBuilder` helps `Consensus` building new views. 
+The `ViewBuilder` helps `Controller` building new views. 
 ````Go
 ViewBuilder {
     BuildView(id int, members []int, d Decider, vc ViewChanger) View
 }
 ````
-The `Decider` delivers the decisions (agreed proposals and signatures) to the `Consensus`.
+The `Decider` delivers the decisions (agreed proposals and signatures) to the `Controller`.
 ````Go
 Decider {
     Decide(p Proposal, signatures []Signature)
 }
 ````
-The `ViewChanger` collects the requests to change the current view and runs the view change protocol when needed. It informs the `Consensus` of the new view.
+The `ViewChanger` collects the requests to change the current view and runs the view change protocol when needed. It informs the `Controller` of the new view.
 ````Go
 ViewChanger {
     OnReceive(m Message)
