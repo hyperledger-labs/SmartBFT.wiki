@@ -2,7 +2,7 @@
 
 [[images/componentDiagram.png]]
 
-`Controller` is the controller. It receives clients' requests, calls a `Timeouter` on each request and keeps it in the `RequestPool`. If the current `View` indicates that this process is the leader then the `Controller` batches requests with the `Batcher`, making sure first to check if the `VerificationSequence` has changed and if so it verifies each request. Then with the help of the `Assembler` it builds a new `Proposal` which is then proposed to the current view. 
+The `Controller` receives clients' requests, calls a `Timeouter` on each request and keeps it in the `RequestPool`. If the current `View` indicates that this process is the leader then the `Controller` batches requests with the `Batcher`, making sure first to check if the `VerificationSequence` has changed and if so it verifies each request. Then with the help of the `Assembler` it builds a new `Proposal` which is then proposed to the current view. 
 
 The `View` runs all three phases of the normal path, prePrepare, prepare, and commit. If it finished successfully it delivers the decision by calling the `Decider`. The `View` and the `RequestPool` may complain to the `ViewChanger` by sending a view change message.
 
