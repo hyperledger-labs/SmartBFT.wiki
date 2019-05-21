@@ -1,3 +1,3 @@
-Byzantine Fault Tolerant Replicated State Machine library
+# Byzantine Fault Tolerant Replicated State Machine library
 
 [[images/componentDiagram.png]]
