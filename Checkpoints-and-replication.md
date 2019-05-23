@@ -16,5 +16,5 @@ If (1) occurs, the replicated state machine calls `Sync()` which is provided by 
 * Contacts at least `2f+1` nodes to obtain the latest verification sequence, the last view number, and the last sequence in that view. 
 * Replicates the decided proposals.
 
-Since several proposals could have been created during the invocation of Sync(), the node might start participating in the latest view while having a gap of proposals that weren't delivered to the application.
-As a result, the node writes these proposals to a temporary Write Ahead Log, calls Sync() again, and then delivers the proposals to the application layer by reading from the Write Ahead Log. 
+Since several proposals could have been created during the invocation of `Sync()`, the node might start participating in the latest view while still having a gap of proposals that weren't delivered to the application.
+Because the decisions must be delivered to the application in order, the node writes the new reached decisions to a temporary WAL, calls `Sync()` again to fill in the gap, and later delivers the decisions to the application layer by reading from the temporary WAL. 
