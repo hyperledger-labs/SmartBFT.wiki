@@ -4,6 +4,8 @@ As a result, the Write Ahead Log (WAL) can be truncated at any point in time, bu
 
 When a node was disconnected for too long, it means it is missing some proposals that have been committed, and as a result it needs to fill the gap before it can deliver new proposals to the application.
 
+This is triggered by having the node participate in a View and receiving a heartbeat from the leader that doesn't match the view's state. 
+
 We distinguish between two scenarios:
 1. The code doesn't have the latest verification sequence so it cannot verify the signatures of the in-flight proposals. 
 2. The node has the latest verification sequence so it can verify the signatures of the in-flight proposals.
