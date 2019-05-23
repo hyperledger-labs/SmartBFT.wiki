@@ -13,10 +13,15 @@ Assembler {
     AssembleProposal(metadata []byte, requests [][]byte) (nextProp Proposal, remainder [][]byte)
 }
 ````
-Each node must store some information on disk. 
+Each node logs its state changes to the disk, in order to restore it after crashes.
+The changes are appended consecutively to a file, and upon startup/recovery the file
+is entirely loaded into memory to restore the internal state. 
+When the file size reaches a certain threshold, it can be truncated.
 ````Go
-Storage {
-    ...
+WriteAheadLog {
+    Append(entry []byte)
+    Read() [][]byte
+    Truncate()
 }
 ````
 To support different types of signatures, this library is dependent on a `Signer`.
