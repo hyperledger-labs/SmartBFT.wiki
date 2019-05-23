@@ -12,4 +12,5 @@ If (1) occurs, the replicated state machine calls Sync() which is provided by th
 * Contact 2f+1 nodes and obtain the latest verification sequence, the last view number, and the last sequence in that view. 
 * Replicate the proposals until that proposal, and deliver it to the application.
 
-Since several proposals could have been created during the invocation of Sync(), the node now needs to wait for the next heartbeat from the leader, in order to know whether it has caught up with the rest of the nodes.
+Since several proposals could have been created during the invocation of Sync(), the node might start participating in the latest view while having a gap of proposals that weren't delivered to the application.
+As a result, the node writes these proposals to a temporary Write Ahead Log, calls Sync() again, and then delivers the proposals to the application layer by reading from the Write Ahead Log. 
