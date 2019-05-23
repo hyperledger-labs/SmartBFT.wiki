@@ -6,44 +6,45 @@ message Message {
 }
 
 message PrePrepare {
-    uint64 View = 1;
-    uint64 Seq = 2;
-    bytes Payload = 3;
-    bytes Header = 4;
-    bytes Metadata = 5;	
+    uint64 view = 1;
+    uint64 seq = 2;
+    bytes payload = 3;
+    bytes header = 4;
+    bytes metadata = 5;	
 }
 
 message Prepare {
-    uint64 View = 1;
-    uint64 Seq = 2;
-    bytes Digest = 3;
+    uint64 view = 1;
+    uint64 seq = 2;
+    bytes digest = 3;
 }
 
 message Commit {
-    uint64 View = 1;
-    uint64 Seq = 2;
-    bytes Digest = 3;
-    bytes Signature = 4; 
+    uint64 view = 1;
+    uint64 seq = 2;
+    bytes digest = 3;
+    bytes signature = 4; 
 }
 
 message Error {
-    uint64 View = 1;
-    uint64 Seq = 2;
-    bytes Digest = 3;
+    uint64 view = 1;
+    uint64 seq = 2;
+    bytes digest = 3;
     string reason = 4;
 }
 
 message ViewChange {
-    uint64 NextView = 1;
+    uint64 nextView = 1;
+    string reason = 2;
 }
 
 message ViewData {
-    uint64 NextView = 1;
-    bytes Signature = 2; 
+    uint64 nextView = 1;
+    bytes signature = 2; 
 }
 
 message NewView {
-    uint64 NextView = 1;
+    uint64 nextView = 1;
 }
 
 ````
