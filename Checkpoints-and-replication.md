@@ -1,4 +1,4 @@
-Each proposal that gets delivered to the application is signed by `2f+1`. The signatures are piggybacked to the `Commit` messages. Therefore, each decided proposal can essentialy serve as a checkpoint, as defined by [PBFT](http://pmg.csail.mit.edu/papers/osdi99.pdf).
+Each proposal that gets delivered to the application is signed by `2f+1`. The signatures are piggybacked to the `Commit` messages. Therefore, each decided proposal can essentially serve as a checkpoint, as defined by [PBFT](http://pmg.csail.mit.edu/papers/osdi99.pdf).
 
 As a result, the Write Ahead Log (WAL) can be truncated at any point in time, but for efficiency reasons it is truncated whenever it reaches a certain threshold. 
 
@@ -7,7 +7,7 @@ The node starts a view, the last view that it knows about, and may receive conse
 The node does not distinguish between being lied too (by byzantine nodes) and being behind. 
 Therefore, it calls `Sync()` provided by the application layer and sends a `ViewChange` message. 
 
-Even if the node was disconnected and missed a few decisions it may still participate in the consensus, assuming it has the `prevHeader` as requiered by `VerifyProposal`. 
+Even if the node was disconnected and missed a few decisions it may still participate in the consensus, assuming it has the `prevHeader` as required by `VerifyProposal`. 
 We distinguish between two scenarios:
 1. The node doesn't have the latest verification sequence so it cannot verify the in-flight proposals. 
 2. The node has the latest verification sequence so it can verify the in-flight proposals.
