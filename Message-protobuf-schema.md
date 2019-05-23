@@ -33,4 +33,16 @@ message Error {
     string reason = 4;
 }
 
+message ViewChange {
+    uint64 NextView = 1;
+}
+
+message ViewData {
+    uint64 NextView = 1;
+}
+
+message NewView {
+    uint64 NextView = 1;
+}
+
 ````
