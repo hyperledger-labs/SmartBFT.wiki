@@ -39,6 +39,7 @@ message ViewChange {
 
 message ViewData {
     uint64 NextView = 1;
+    bytes Signature = 2; 
 }
 
 message NewView {
