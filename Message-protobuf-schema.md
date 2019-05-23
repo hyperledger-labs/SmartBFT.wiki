@@ -34,17 +34,17 @@ message Error {
 }
 
 message ViewChange {
-    uint64 nextView = 1;
+    uint64 next_view = 1;
     string reason = 2;
 }
 
 message ViewData {
-    uint64 nextView = 1;
+    uint64 next_view = 1;
     bytes signature = 2; 
 }
 
 message NewView {
-    uint64 nextView = 1;
+    uint64 next_view = 1;
 }
 
 ````
