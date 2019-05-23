@@ -1,7 +1,7 @@
 Whenever the replicated state machine agrees on a proposal, it passes it to the application layer by invoking `Deliver`. 
 ````Go
 Application {
-      Deliver(Proposal)
+      Deliver(Proposal, []Signature)
 }
 ````
 
