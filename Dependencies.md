@@ -1,7 +1,9 @@
 Whenever the replicated state machine agrees on a proposal, it passes it to the application layer by invoking `Deliver`. 
+````Go
 Application {
       Deliver(Proposal)
 }
+````
 
 Each node communicates with the other nodes. To receive messages from `Comm` nodes must implement the `OnReceive(m Message)` method.
 ````Go
