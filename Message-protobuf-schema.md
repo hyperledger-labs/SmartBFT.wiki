@@ -23,7 +23,8 @@ message Commit {
     uint64 view = 1;
     uint64 seq = 2;
     bytes digest = 3;
-    bytes signature = 4; 
+    uint64 signer_id = 4;
+    bytes signature = 5; 
 }
 
 message Error {
@@ -41,10 +42,17 @@ message ViewChange {
 message ViewData {
     uint64 next_view = 1;
     bytes signature = 2; 
+    repeated PrePrepare last_proposals = 3;
+    repeated Commit last_proposal_proofs = 4;
 }
 
 message NewView {
     uint64 next_view = 1;
+}
+
+message HeartBeat {
+    int64 view = 1;
+    uint64 seq = 2;
 }
 
 ````
