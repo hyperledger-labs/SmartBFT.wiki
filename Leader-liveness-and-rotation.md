@@ -8,4 +8,5 @@ Hence, the leader is expected to periodically send heartbeat messages to the fol
 If a follower hasn't received a heartbeat from the leader within a timely manner, it suspects the leader has crashed or is unavailable and resolves to start a view change.
 
 During the view change, followers broadcast votes to move to a new view, with a new leader.
+
 Let the ID of the current leader be denoted `i`. the next leader to be elected `j` is the lowest `j` such that `j>i` , or if no such ID exists, then the lowest ID (wrap-around the IDs). 
