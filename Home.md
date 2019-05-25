@@ -1,8 +1,11 @@
 # Byzantine Fault Tolerant Replicated State Machine library
 
-[[images/componentDiagram.png]]
 
-The consumer of the library is expected to distribute client requests to all nodes, and not just to the leader node. 
+The library is expected to be embedded in a distributed service (henceforth - 'the application') and each client requests should be disseminated to all instances of the library and passed into the library via a call to **SubmitRequest**.
+
+The library ensures replication of the requests among instances of itself in a total order manner, and delivery of these requests back to the application by invoking **DeliverRequests**.
+
+[[images/componentDiagram.png]]
 
 The `Controller` receives clients' requests, calls a `Timeouter` on each request and keeps it in the `RequestPool`. If the current `View` indicates that this process is the leader then the `Controller` batches requests with the `Batcher`, making sure first to check if the `VerificationSequence` has changed and if so it verifies each request. Then with the help of the `Assembler` it builds a new `Proposal` which is then proposed to the current view. 
 
