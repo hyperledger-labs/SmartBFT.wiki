@@ -41,15 +41,21 @@ message ViewChange {
 
 message ViewData {
     uint64 next_view = 1;
-    repeated Signature signatures = 2;
-    Proposal last_decision = 3;
+    Proposal last_decision = 2;
+    repeated Signature last_decision_signatures = 3;
     PrePrepare last_pre_prepare = 3;
     Prepare last_prepare = 4;
     Commit last_commit = 5;
 }
 
+message SignedViewData {
+   bytes raw_view_data = 1;
+   bytes signature = 2;
+}
+
 message NewView {
     uint64 next_view = 1;
+    repeated SignedViewData signed_view_data = 2;
 }
 
 message HeartBeat {
