@@ -41,9 +41,11 @@ message ViewChange {
 
 message ViewData {
     uint64 next_view = 1;
-    bytes signature = 2; 
-    repeated PrePrepare last_proposals = 3;
-    repeated Commit last_proposal_proofs = 4;
+    repeated Signature signatures = 2;
+    Proposal last_decision = 3;
+    PrePrepare last_pre_prepare = 3;
+    Prepare last_prepare = 4;
+    Commit last_commit = 5;
 }
 
 message NewView {
