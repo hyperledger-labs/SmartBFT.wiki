@@ -50,11 +50,10 @@ message ViewData {
 
 message SignedViewData {
    bytes raw_view_data = 1;
-   bytes signature = 2;
+   Signature signature = 2;
 }
 
 message NewView {
-    uint64 next_view = 1;
     repeated SignedViewData signed_view_data = 2;
 }
 
