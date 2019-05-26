@@ -62,4 +62,9 @@ message HeartBeat {
     uint64 seq = 2;
 }
 
+message Signature {
+    uint64 signer = 1;
+    bytes value = 2;
+}
+
 ````
