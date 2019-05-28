@@ -4,3 +4,5 @@ When batching requests to create a new `Proposal` the requests are chosen in a r
 Queues are removed when empty.
 
 An application which uses this library can choose how to delegate the different client ids. For example, if clients belong to different organizations, and the application wishes to have fairness between organizations' requests, rather than clients' requests,  it can return the same `ClientID` from the `RequestInspector` for all clients belonging to the same organization.
+
+To prevent a DOS attack by a client the queues size must be fixed and configured in a manner that prevents frequent timeouts on requests in nodes which lead to view changes.
