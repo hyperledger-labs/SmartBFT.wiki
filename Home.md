@@ -1,1 +1,1 @@
-# Byzantine Fault-Tolerant (BFT) Replicated State Machine Library
+# Byzantine Fault-Tolerant Replicated State Machine Library
