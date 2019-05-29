@@ -1,6 +1,6 @@
-The library is expected to be embedded in a distributed service (henceforth - 'the application') and each client request should be disseminated to all instances of the library and passed into the library via a call to **SubmitRequest**.
+The library is expected to be embedded in a distributed service (henceforth - 'the application') and each client request should be disseminated to all instances of the library and passed into the library via a call to `SubmitRequest`.
 
-The library ensures replication of the requests among instances of itself in a total order manner, and delivery of these requests back to the application by invoking **Deliver**.
+The library ensures replication of the requests among instances of itself in a total order manner, and delivery of these requests back to the application by invoking `Deliver`.
 
 [[images/componentDiagram.png]]
 
