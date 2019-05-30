@@ -4,4 +4,4 @@ This is a simple BFT SMR implementation, however it is generic enough to serve m
 This is accomplished by having a few points in the execution where the library turns to the application to get feedback, for instance at the time of proposal creation, and the validation of clients' requests.
 Moreover, some of the heavy lifting is left to the application or other dependencies of this library, for example, communication, storage, and replication.
 
-In order to understand our design you are encouraged to start off by first visiting our [basic design page](https://github.com/SmartBFT-Go/consensus/wiki/Basic-design) and then proceeding with the rest of the pages.
+In order to understand our design you are encouraged to start off by first visiting our [high level perspective page](https://github.com/SmartBFT-Go/consensus/wiki/High-level-perspective) and then proceeding with the rest of the pages.
