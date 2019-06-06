@@ -5,3 +5,5 @@ This is accomplished by having a few points in the execution where the library t
 Moreover, some of the heavy lifting is left to the application or other dependencies of this library, for example, communication, storage, and replication.
 
 In order to understand our design you are encouraged to start off by first visiting our [high level perspective page](https://github.com/SmartBFT-Go/consensus/wiki/High-level-perspective) and then proceeding with the rest of the pages.
+
+Project work status can be seen [here](https://github.com/orgs/SmartBFT-Go/projects/1?fullscreen=true).
