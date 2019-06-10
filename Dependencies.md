@@ -8,7 +8,7 @@ Application {
 Each node communicates with the other nodes. To receive messages from `Comm` nodes must implement the `OnReceive(m Message)` method.
 ````Go
 Comm {
-    Broadcast(m Message)
+    BroadcastConsensus(m Message)
     SendConsensus(targetID uint64, m Message) 
     SendTransaction(targetID uint64, m Message) 
 }
