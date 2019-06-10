@@ -9,7 +9,8 @@ Each node communicates with the other nodes. To receive messages from `Comm` nod
 ````Go
 Comm {
     Broadcast(m Message)
-    Send(targetID uint64, m Message) 
+    SendConsensus(targetID uint64, m Message) 
+    SendTransaction(targetID uint64, m Message) 
 }
 ````
 Consensus proposals are different for each application, however, they are all batches of clients' requests and they may contain metadata. The `Assembler` builds an application specific `Proposal` that the leader will later propose for consensus.
