@@ -5,8 +5,7 @@ We use a Byzantine failure model, i.e., faulty nodes may behave arbitrarily.
 The algorithm is used to implement a deterministic replicated service with a state. 
 Clients issue requests to the replicated service and wait for a reply. 
 The replicated service is implemented by `n` replicas (nodes). 
-The algorithm provides both safety and liveness assuming no more than <img src="https://latex.codecogs.com/svg.latex?\Large&space;\floor{\frac{n-1}{3}}" title="\Large \floor{\frac{n-1}{3}}" /> replicas are faulty.
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" title="\Large x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" />
+The algorithm provides both safety and liveness assuming no more than <img src="https://latex.codecogs.com/svg.latex?\Large&space;\left \lfloor  \frac{n-1}{3} \right \rfloor" title="\Large \left \lfloor  \frac{n-1}{3} \right \rfloor" /> replicas are faulty.
 The next figure 
 
 ```
