@@ -20,4 +20,4 @@ The three phases are pre-prepare, prepare, and commit.
 The pre-prepare and prepare phases are used to totally order requests sent in the same view even when the leader, which proposes the ordering of requests, is faulty. 
 The prepare and commit phases are used to ensure that requests that commit are totally ordered across views.
 
-In the prePrepare phase, the leader batches requests to create a proposal, moreover it assigns a sequence number to the proposal. Then the leader sends a prePrepare message to all followers containing the proposal, its sequence number and the current view number.
+In the prePrepare phase, the leader batches requests to create a proposal, and it then assigns a sequence number to the proposal. Next the leader sends a prePrepare message to all followers containing the proposal, its sequence number and the current view number.
