@@ -5,7 +5,7 @@ We use a Byzantine failure model, i.e., faulty nodes may behave arbitrarily.
 The algorithm is used to implement a deterministic replicated service with a state. 
 Clients issue requests to the replicated service and wait for a reply. 
 The replicated service is implemented by `n` replicas (nodes). 
-The algorithm provides both safety and liveness assuming no more than  h<sub>&theta;</sub>(x) = &theta;<sub>o</sub> x + &theta;<sub>1</sub>x replicas are faulty.
+The algorithm provides both safety and liveness assuming no more than <img src="https://latex.codecogs.com/svg.latex?\Large&space;\floor{\frac{n-1{3}}" title="\Large \floor{\frac{n-1{3}}" /> replicas are faulty.
 
 The next figure 
 
