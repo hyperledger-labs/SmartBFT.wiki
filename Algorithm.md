@@ -11,3 +11,6 @@ The algorithm provides both safety and liveness assuming no more than <img src="
 The next figure is taken from the PBFT paper and it shows the operation of the algorithm in the normal case. Replica 0 is the leader, replica 3 is faulty, and C is the client.
 [[images/normalPath.png]]
 
+The client sends its request to all nodes (instead of sending only to the leader to help prevent censorship). 
+Clients' requests are batched together and the leader starts a three-phase protocol. 
+The three phases are pre-prepare, prepare, and commit.
