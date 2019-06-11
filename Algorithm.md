@@ -22,4 +22,4 @@ The prepare and commit phases are used to ensure that requests that commit are t
 
 In the prePrepare phase, the leader batches requests to create a proposal, and it then assigns a sequence number to the proposal. Next the leader sends a prePrepare message to all followers containing the proposal, its sequence number and the current view number `v`.
 
-A follower accepts the prePrepare message if the proposal is valid, it is in view `v`, it is expecting that sequence number, and it has not accepted a different prePrepare message for view and sequence number.
+A follower accepts the prePrepare message if the proposal is valid, it is in view `v`, it is expecting this sequence number, and it has not accepted a different prePrepare message for this view and sequence number.
