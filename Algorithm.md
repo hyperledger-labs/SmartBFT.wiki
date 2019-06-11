@@ -8,7 +8,7 @@ Clients issue requests to the replicated service and wait for a reply.
 The replicated service is implemented by `n` replicas (nodes). 
 The algorithm provides both safety and liveness assuming no more than <img src="https://latex.codecogs.com/svg.latex?\inline&space;\left\lfloor\frac{n-1}{3}\right\rfloor"/> replicas are faulty.
 
-The nodes move through a succession of configurations called views. In a view one node is the leader and the others are followers. Views are numbered consecutively. The leader of a view is node `i` such that <img src="https://latex.codecogs.com/svg.latex?\inline&space;i = v \mod{n}"/> , where `v` is the view number. 
+The nodes move through a succession of configurations called views. In a view one node is the leader and the others are followers. Views are numbered consecutively. The leader of a view is node `i` such that <img src="https://latex.codecogs.com/svg.latex?\inline&space;i=v\mod{n}"/> , where `v` is the view number. 
 View changes are carried out when it appears that the leader has failed.
 
 The next figure is taken from the PBFT paper and it shows the operation of the algorithm in the normal case. Replica 0 is the leader, replica 3 is faulty, and C is the client.
