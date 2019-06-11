@@ -1,6 +1,6 @@
 The normal execution path is primarily derived from the [PBFT paper](http://pmg.csail.mit.edu/papers/osdi99.pdf).
 As in the paper, we assume that the system asynchronous and distributed where nodes are connected by a network. 
-The network may fail to deliver messages, delay them, duplicate them, or deliver them out of order.
+The network may fail to deliver messages, delay them, duplicate them, or deliver them out of order, however we do assume it is secure (uses TLS).
 We use a Byzantine failure model, i.e., faulty nodes may behave arbitrarily.
 
 The algorithm is used to implement a deterministic replicated service with a state. 
@@ -19,3 +19,5 @@ Clients' requests are batched together and the leader starts a three-phase proto
 The three phases are pre-prepare, prepare, and commit. 
 The pre-prepare and prepare phases are used to totally order requests sent in the same view even when the leader, which proposes the ordering of requests, is faulty. 
 The prepare and commit phases are used to ensure that requests that commit are totally ordered across views.
+
+In the prePrepare phase, the leader batches requests to create a proposal, moreover it assigns a sequence number to the proposal. Then the leader sends a prePrepare message to all followers containing the proposal, its sequence number and the current view number.
