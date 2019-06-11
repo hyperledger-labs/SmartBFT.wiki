@@ -16,4 +16,6 @@ The next figure is taken from the PBFT paper and it shows the operation of the a
 
 The client sends its request to all nodes (instead of sending only to the leader to help prevent censorship). 
 Clients' requests are batched together and the leader starts a three-phase protocol. 
-The three phases are pre-prepare, prepare, and commit.
+The three phases are pre-prepare, prepare, and commit. 
+The pre-prepare and prepare phases are used to totally order requests sent in the same view even when the leader, which proposes the ordering of requests, is faulty. 
+The prepare and commit phases are used to ensure that requests that commit are totally ordered across views.
