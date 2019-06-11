@@ -1,5 +1,5 @@
 The normal execution path is primarily derived from the [PBFT paper](http://pmg.csail.mit.edu/papers/osdi99.pdf).
-As in the paper, we assume that the system model is an asynchronous distributed system where nodes are connected by a network. 
+As in the paper, we assume that the system asynchronous and distributed where nodes are connected by a network. 
 The network may fail to deliver messages, delay them, duplicate them, or deliver them out of order.
 We use a Byzantine failure model, i.e., faulty nodes may behave arbitrarily.
 The algorithm is used to implement a deterministic replicated service with a state. 
