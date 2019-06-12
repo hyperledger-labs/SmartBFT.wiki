@@ -26,5 +26,9 @@ A follower accepts the pre-prepare message if the proposal is valid, it is in vi
 Once a follower accepts a pre-prepare message it enters the prepare phase by broadcasting a prepare message.
 The prepare message contains a digest of the accepted proposal, the sequence number, and `v`.
 
-Next the follower waits for a quorum of prepare messages with the same digest, view `v`, and sequence number. 
-The quorum size should be big enough to ensure that in the intersection of any two quorums there is at least one correct node. So for example, if `n=3f+1` then the optimal quorum size is `2f+1`.
+Next each node waits for a quorum of prepare messages with the same digest, view `v`, and sequence number. 
+The quorum size should be big enough to ensure that in the intersection of any two quorums there is at least one correct node. So for example, if `n=3f+1` then the optimal quorum size is `2f+1`. 
+
+After the node is "prepared" it sends a commit message with the same content as the prepare message, however the commit message has a signature piggybacked to it. The node again collects a quorum of commit messages and their attached signatures. 
+These signatures are later used as proof for the client upon delivery and for checkpointing. 
+Upon receiving a quorum of validated commit messages the node delivers its response to the client.
