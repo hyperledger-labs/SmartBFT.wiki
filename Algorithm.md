@@ -6,7 +6,7 @@ We use a Byzantine failure model, i.e., faulty nodes may behave arbitrarily.
 The algorithm is used to implement a deterministic replicated service with a state. 
 Clients issue requests to the replicated service and wait for a reply. 
 The replicated service is implemented by `n` replicas (nodes). 
-The algorithm provides both safety and liveness assuming no more than <img src="https://latex.codecogs.com/svg.latex?\inline&space;\left\lfloor\frac{n-1}{3}\right\rfloor"/> replicas are faulty.
+The algorithm provides both safety and liveness assuming no more than <img src="https://latex.codecogs.com/svg.latex?\inline&space;f=\left\lfloor\frac{n-1}{3}\right\rfloor"/> replicas are faulty.
 
 The nodes move through a succession of configurations called views. In a view one node is the leader and the others are followers. Views are numbered consecutively. The leader of a view is node `i` such that <img src="https://latex.codecogs.com/svg.latex?\inline&space;i=v\mod{n}"/> , where `v` is the view number. 
 View changes are carried out when it appears that the leader has failed.
@@ -26,5 +26,5 @@ A follower accepts the pre-prepare message if the proposal is valid, it is in vi
 Once a follower accepts a pre-prepare message it enters the prepare phase by broadcasting a prepare message.
 The prepare message contains a digest of the accepted proposal, the sequence number, and `v`.
 
-Next the follower waits for a quorum of prepare messages with the same digest, view `v`, sequence number. 
-The quorum size should be big enough to ensure that in the intersection between any two quorums there is at least one correct node. So for example, if `n=3f+1` then the optimal quorum size is `2f+1`.
+Next the follower waits for a quorum of prepare messages with the same digest, view `v`, and sequence number. 
+The quorum size should be big enough to ensure that in the intersection of any two quorums there is at least one correct node. So for example, if `n=3f+1` then the optimal quorum size is `2f+1`.
