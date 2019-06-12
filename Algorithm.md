@@ -14,7 +14,8 @@ View changes are carried out when it appears that the leader has failed.
 The next figure is taken from the PBFT paper and it shows the operation of the algorithm in the normal case. Replica 0 is the leader, replica 3 is faulty, and C is the client.
 [[images/normalPath.png]]
 
-The client sends its request to all nodes (instead of sending only to the leader to help prevent censorship). 
+The client sends its request to all nodes (instead of sending only to the leader to help prevent censorship).
+As opposed to PBFT, the client does not need to be aware of the leader for submitting requests.
 Clients' requests are batched together and the leader starts a three-phase protocol. 
 The three phases are pre-prepare, prepare, and commit. 
 The pre-prepare and prepare phases are used to totally order requests sent in the same view even when the leader, which proposes the ordering of requests, is faulty. 
@@ -29,7 +30,7 @@ The prepare message contains a digest of the accepted proposal, the sequence num
 Next each node waits for a quorum of prepare messages with the same digest, view `v`, and sequence number. 
 The quorum size should be big enough to ensure that in the intersection of any two quorums there is at least one correct node. So for example, if `n=3f+1` then the optimal quorum size is `2f+1`. 
 
-After the node is "prepared" it sends a commit message with the same content as the prepare message, however the commit message has a signature piggybacked to it. 
+After the node is "prepared" it sends a commit message with the same content as the prepare message, and a signature piggybacked to it. 
 The node collects a quorum of commit messages and their attached signatures. 
 These signatures are later used as proof for the client upon delivery and for checkpointing. 
 Upon receiving a quorum of validated commit messages the node delivers its response to the client.
