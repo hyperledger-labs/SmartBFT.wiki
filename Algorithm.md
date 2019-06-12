@@ -23,3 +23,8 @@ The prepare and commit phases are used to ensure that requests that commit are t
 In the pre-prepare phase, the leader batches requests to create a proposal, and it then assigns a sequence number to the proposal. Next the leader sends a pre-prepare message to all followers containing the proposal, its sequence number and the current view number `v`.
 
 A follower accepts the pre-prepare message if the proposal is valid, it is in view `v`, it is expecting this sequence number, and it has not accepted a different pre-prepare message for this view and sequence number.
+Once a follower accepts a pre-prepare message it enters the prepare phase by broadcasting a prepare message.
+The prepare message contains a digest of the accepted proposal, the sequence number, and `v`.
+
+Next the follower waits for a quorum of prepare messages with the same digest, view `v`, sequence number. 
+The quorum size should be big enough to ensure that in the intersection between any two quorums there is at least one correct node. So for example, if `n=3f+1` then the optimal quorum size is `2f+1`.
