@@ -1,5 +1,7 @@
-The view change protocol is inspired by the _Synchronization Phase_ in this [BFT-SMaRt paper](http://www.di.fc.ul.pt/~bessani/publications/edcc12-modsmart.pdf).
+The view change protocol is inspired by the _Synchronization Phase_ in this [BFT-SMaRt paper](http://www.di.fc.ul.pt/~bessani/publications/edcc12-modsmart.pdf) (illustrated in the attached figure).
 The view change protocol is comprised of three messages: `ViewChange`, `ViewData`, and `NewView` (Stop, StopData, and Sync in BFT-SMaRt).
+
+[[images/viewChange.png]]
 
 The `ViewChange` message (the first message) is sent to all nodes by some node who suspects the leader is faulty. This message is very lightweight and includes only the next view sequence number. 
 After receiving `f+1` `ViewChange` messages, with the same view sequence number, the receiving node is convinced that at least one correct node is asking for a view change and so it helps it by sending the same `ViewChange` messages. 
