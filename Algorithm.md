@@ -34,3 +34,6 @@ After the node is "prepared" it sends a commit message with the same content as 
 The node collects a quorum of commit messages and their attached signatures. 
 These signatures are later used as proof for the client upon delivery and for checkpointing. 
 Upon receiving a quorum of validated commit messages the node delivers its response to the client.
+
+The view-change protocol provides liveness by allowing the system to make progress when the leader fails.
+The algorithm is described in the [view-change page](https://github.com/SmartBFT-Go/consensus/wiki/View-change).
