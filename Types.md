@@ -62,3 +62,11 @@ RequestPool {
 }
 ````
 
+A LogEntry is an entry that the library wishes to be persisted in the Write Ahead Log (WAL). 
+The TruncateBefore is a hint to the WAL that every LogEntry before can be safely erased.
+````Go
+LogEntry {
+    Value []byte
+    TruncateBefore bool
+}
+````
