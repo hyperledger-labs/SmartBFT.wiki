@@ -24,12 +24,12 @@ Assembler {
 Each node logs its state changes to the disk, in order to restore it after crashes.
 The changes are appended consecutively to a file, and upon startup/recovery the file
 is entirely loaded into memory to restore the internal state. 
-When the file size reaches a certain threshold, it can be truncated.
+When the file size reaches a certain threshold, it is truncated by the WAL.
 ````Go
+
 WriteAheadLog {
-    Append(entry []byte)
-    Read() [][]byte
-    Truncate()
+    Append(entry LogEntry)
+    Read() []LogEntry
 }
 ````
 To support different types of signatures, this library is dependent on a `Signer`.
