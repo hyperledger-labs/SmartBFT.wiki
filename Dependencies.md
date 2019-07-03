@@ -68,6 +68,6 @@ A Synchronizer reaches the cluster nodes and fetches blocks in order to sync the
 An invocation of `Sync()` blocks indefinitely until the replica's state is synchronized to the latest verification sequence, and returns it. 
 ````Go
 Synchronizer {
-     Sync() uint64
+     Sync() (verificationSequence uint64, metadata Metadata)
 }
 ````
