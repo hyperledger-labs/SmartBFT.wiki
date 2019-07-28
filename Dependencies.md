@@ -11,6 +11,7 @@ Comm {
     BroadcastConsensus(m Message)
     SendConsensus(targetID uint64, m Message) 
     SendTransaction(targetID uint64, request []byte) 
+    Nodes() []uint64
 }
 ````
 Consensus proposals are different for each application, however, they are all batches of clients' requests and they may contain metadata. The `Assembler` builds an application specific `Proposal` that the leader will later propose for consensus.
