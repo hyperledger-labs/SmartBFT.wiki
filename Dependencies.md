@@ -40,9 +40,10 @@ Signer {
 A `Verifier` is used to validate the proposals suggested by a leader and to verify signatures.
 ````Go
 Verifier {
-    VerifyProposal(proposal Proposal, prevHeader []byte) error
-    VerifyRequest(val []byte) error
-    VerifyConsenterSig(signer uint, signature []byte, m []byte) error
+    VerifyProposal(proposal Proposal) ([]RequestInfo, error)
+    VerifyRequest(val []byte) (RequestInfo, error)
+    VerifyConsenterSig(signature Signature, prop Proposal) error
+    VerifySignature(signature Signature) error
     VerificationSequence() uint64
 }
 ````
