@@ -5,7 +5,7 @@ Application {
 }
 ````
 
-Each node communicates with the other nodes. To receive messages from `Comm` nodes implement `HandleRequest(sender uint64, req []byte)` and `HandleMessage(sender uint64, m Message)` method.
+Each node communicates with the other nodes. To receive messages from `Comm` nodes implement `HandleRequest(sender uint64, req []byte)` and `HandleMessage(sender uint64, m Message)` methods.
 ````Go
 Comm {
     SendConsensus(targetID uint64, m Message) 
