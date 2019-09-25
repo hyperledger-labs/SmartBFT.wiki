@@ -34,7 +34,7 @@ To support different types of signatures, this library is dependent on a `Signer
 ````Go
 Signer {
     Sign([]byte) []byte
-    SignProposal(Proposal) []byte
+    SignProposal(Proposal) Signature
 }
 ````
 A `Verifier` is used to validate the proposals suggested by a leader and to verify signatures.
