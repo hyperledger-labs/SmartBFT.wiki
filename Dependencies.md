@@ -20,15 +20,14 @@ Assembler {
     AssembleProposal(metadata []byte, requests [][]byte) (nextProp Proposal, remainder [][]byte)
 }
 ````
-Each node logs its state changes to the disk, in order to restore it after crashes.
+Each node logs its state changes to the disk, in order to restore it after it crashes.
 The changes are appended consecutively to a file, and upon startup/recovery the file
 is entirely loaded into memory to restore the internal state. 
-When the file size reaches a certain threshold, it is truncated by the WAL.
+Upon `Append` we signal the WAL if it is safe to truncate.
+This library also contains our own WAL implementation.
 ````Go
-
 WriteAheadLog {
-    Append(entry LogEntry)
-    Read() []LogEntry
+    Append(entry []byte, truncateTo bool) error
 }
 ````
 To support different types of signatures, this library is dependent on a `Signer`.
