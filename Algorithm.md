@@ -1,11 +1,11 @@
 The normal execution path is primarily derived from the [PBFT paper](http://pmg.csail.mit.edu/papers/osdi99.pdf).
-As in the paper, we assume that the system asynchronous and distributed where nodes are connected by a network. 
+As in the paper, we assume that the system is asynchronous and distributed, nodes are connected by a network. 
 The network may fail to deliver messages, delay them, duplicate them, or deliver them out of order, however we assume authenticated communication channels (such as usage of TLS).
 We use a Byzantine failure model, i.e., faulty nodes may behave arbitrarily.
 
-The algorithm is used to implement a deterministic replicated service with a state. 
-Clients issue requests to the replicated service and wait for a reply. 
-The replicated service is implemented by `n` replicas (nodes). 
+The algorithm is used to implement a deterministic state replication service. 
+Clients issue requests to the service and wait for a reply. 
+The service is implemented by `n` replicas (nodes). 
 The algorithm provides both safety and liveness assuming no more than <img src="https://latex.codecogs.com/svg.latex?\inline&space;f=\left\lfloor\frac{n-1}{3}\right\rfloor"/> replicas are faulty.
 
 The nodes move through a succession of configurations called views. In a view one node is the leader and the others are followers. Views are numbered consecutively. The leader of a view is node `i` such that <img src="https://latex.codecogs.com/svg.latex?\inline&space;i=v\mod{n}"/> , where `v` is the view number. 
