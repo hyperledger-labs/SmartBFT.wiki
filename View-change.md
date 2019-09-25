@@ -7,7 +7,7 @@ The `ViewChange` message (the first message) is sent to all nodes by some node w
 After receiving `f+1` `ViewChange` messages, with the same view sequence number, the receiving node is convinced that at least one correct node is asking for a view change and so it helps it by sending the same `ViewChange` messages. 
 Once receiving `2f+1` `ViewChange` messages the nodes will send a `ViewData` message to the next view's leader.
 
-The `ViewData` message is similar to the ViewChange message suggested by [PBFT](http://pmg.csail.mit.edu/papers/osdi99.pdf). It is signed, as it will serve as proof in the next phase. The message contains the last checkpoint (last decided proposal) and the next proposal, if it exists, with its state (prepared or committed). 
+The `ViewData` message is similar to the ViewChange message suggested by [PBFT](http://pmg.csail.mit.edu/papers/osdi99.pdf). It is signed, as it will serve as proof in the next phase. The message contains the last checkpoint (last decided proposal) and the next proposal, if it exists, with its state (proposed or prepared). 
 However, as opposed to the PBFT ViewChange message, the `ViewData` message is sent only to the next leader.
 
 The new leader, after receiving `2f+1` `ViewData` messages, sends a `NewView` message to all nodes. This message is similar to the NewView message suggested by [PBFT](http://pmg.csail.mit.edu/papers/osdi99.pdf).
