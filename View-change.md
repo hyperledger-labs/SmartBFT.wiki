@@ -12,5 +12,4 @@ However, as opposed to the PBFT ViewChange message, the `ViewData` message is se
 
 The new leader, after receiving `2f+1` `ViewData` messages, sends a `NewView` message to all nodes. This message is similar to the NewView message suggested by [PBFT](http://pmg.csail.mit.edu/papers/osdi99.pdf).
 It includes a proof of the validity of the new view, the `2f+1` `ViewData` signed messages.
-Furthermore, it contains the last decisions to make sure all nodes will catch up.
-After sending the `NewView` message, the new leader continues by proposing the last known proposed proposal, or a new one if there isn't any. 
+The nodes check if they need to catch up with the last decision or if they need to agree on the next proposal, all contained in the NewView message.
