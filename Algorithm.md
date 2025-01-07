@@ -36,4 +36,4 @@ These signatures are later used as proof for the client upon delivery and for ch
 Upon receiving a quorum of validated commit messages the node delivers its response to the client.
 
 The view-change protocol provides liveness by allowing the system to make progress when the leader fails.
-The algorithm is described in the [view-change page](https://github.com/SmartBFT-Go/consensus/wiki/View-change).
+The algorithm is described in the [view-change page](https://github.com/hyperledger-labs/SmartBFT/wiki/View-change).
